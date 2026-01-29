@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#061422" />
+  <title>iRepairWireless | Phone, Tablet, Computer & Console Repair in Milwaukee</title>
+  <meta name="description" content="Fast, reliable phone & electronics repair in Milwaukee. iPhone/Android screens, batteries, charging ports, computers, PS5/Xbox/Nintendo Switch, water damage & more. Call 414-763-2556." />
+  <meta name="robots" content="index,follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="iRepairWireless | Milwaukee Repair Shop" />
+  <meta property="og:description" content="Screens, batteries, charging ports, computers & consoles. Quick turnaround. Call 414-763-2556." />
+  <meta property="og:type" content="website" />
+  <!-- Replace with your hosted image -->
+  <meta property="og:image" content="https://example.com/og-image.png" />
+
+  <style>
+    :root{
+      --bg:#050B14;
+      --bg2:#071A2D;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.08);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --muted2:rgba(255,255,255,.55);
+      --line:rgba(255,255,255,.12);
+      --blue:#31A8FF;
+      --cyan:#38F6FF;
+      --accent: linear-gradient(90deg,var(--blue),var(--cyan));
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(49,168,255,.18), transparent 60%),
+        radial-gradient(1000px 700px at 80% 10%, rgba(56,246,255,.14), transparent 55%),
+        radial-gradient(900px 600px at 50% 90%, rgba(49,168,255,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg), #03060C);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1140px,92vw); margin:0 auto}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:.55rem;
+      padding:.9rem 1.05rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      font-weight:700;
+      transition:transform .15s ease, background .15s ease, border-color .15s ease;
+      cursor:pointer;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); border-color:rgba(255,255,255,.26); background:rgba(255,255,255,.08)}
+    .btn.primary{
+      border:none;
+      background: var(--accent);
+      color:#03111E;
+      box-shadow: 0 18px 50px rgba(49,168,255,.20);
+    }
+    .btn.primary:hover{transform:translateY(-1px) scale(1.01)}
+    .btn.small{padding:.65rem .9rem; font-size:.92rem}
+    .pill{
+      display:inline-flex; align-items:center; gap:.5rem;
+      padding:.4rem .7rem;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      color:var(--muted);
+      font-weight:600;
+      font-size:.9rem;
+    }
+
+    /* Header */
+    .header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(5,11,20,.55);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:.85rem 0;
+      gap:1rem;
+    }
+    .brand{
+      display:flex; align-items:center; gap:.8rem;
+      min-width:210px;
+    }
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background: linear-gradient(180deg, rgba(49,168,255,.35), rgba(56,246,255,.12));
+      border:1px solid rgba(255,255,255,.14);
+      display:grid; place-items:center;
+      box-shadow: 0 12px 40px rgba(0,0,0,.35);
+      overflow:hidden;
+    }
+    .logo img{width:100%; height:100%; object-fit:cover}
+    .brand strong{font-size:1.05rem; line-height:1}
+    .brand span{display:block; color:var(--muted2); font-size:.84rem; margin-top:.15rem}
+    .links{display:flex; align-items:center; gap:1rem}
+    .links a{
+      color:var(--muted);
+      font-weight:650;
+      padding:.5rem .6rem;
+      border-radius:10px;
+    }
+    .links a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .nav-cta{display:flex; gap:.65rem; align-items:center}
+    .menu-btn{display:none}
+
+    /* Hero */
+    .hero{padding:4.4rem 0 2.4rem}
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:2rem;
+      align-items:stretch;
+    }
+    h1{
+      font-size: clamp(2rem, 2.6vw + 1.2rem, 3.35rem);
+      line-height:1.05;
+      margin:.8rem 0 1rem;
+      letter-spacing:-.03em;
+    }
+    .lead{color:var(--muted); font-size:1.06rem; line-height:1.6; max-width:58ch}
+    .hero-actions{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.4rem}
+    .kpis{display:flex; gap:.85rem; flex-wrap:wrap; margin-top:1.6rem}
+    .kpi{
+      padding:.85rem .95rem;
+      border-radius:16px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .kpi b{display:block; font-size:1.05rem}
+    .kpi span{color:var(--muted2); font-size:.9rem}
+
+    .hero-card{
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      padding:1.1rem;
+      overflow:hidden;
+      position:relative;
+      min-height: 420px;
+    }
+    .glow{
+      position:absolute; inset:-60px -60px auto auto;
+      width:260px; height:260px;
+      background: radial-gradient(circle, rgba(56,246,255,.25), transparent 60%);
+      filter: blur(10px);
+      pointer-events:none;
+    }
+    .mini-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: .9rem;
+      margin-top:.4rem;
+    }
+    .mini{
+      border-radius:16px;
+      background: rgba(0,0,0,.16);
+      border:1px solid rgba(255,255,255,.10);
+      padding: .95rem;
+    }
+    .mini h3{margin:.1rem 0 .35rem; font-size:1.02rem}
+    .mini p{margin:0; color:var(--muted); font-size:.95rem; line-height:1.45}
+    .mini .row{display:flex; justify-content:space-between; gap:1rem; align-items:center}
+    .tag{
+      font-weight:800; font-size:.9rem;
+      padding:.35rem .6rem; border-radius:999px;
+      background: rgba(49,168,255,.14);
+      border:1px solid rgba(49,168,255,.25);
+      color: rgba(210,245,255,.95);
+    }
+
+    /* Sections */
+    section{padding:3.2rem 0}
+    .section-head{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:1rem; margin-bottom:1.2rem;
+    }
+    .section-head h2{
+      margin:0;
+      font-size: clamp(1.45rem, 1.2vw + 1rem, 2.1rem);
+      letter-spacing:-.02em;
+    }
+    .section-head p{margin:0; color:var(--muted); max-width:60ch; line-height:1.6}
+
+    .grid3{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:1rem;
+    }
+    .card{
+      border-radius: var(--radius);
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.10);
+      padding:1.15rem;
+      box-shadow: 0 18px 55px rgba(0,0,0,.22);
+    }
+    .card:hover{border-color:rgba(255,255,255,.18); background:var(--card2)}
+    .icon{
+      width:44px; height:44px; border-radius:14px;
+      display:grid; place-items:center;
+      background: linear-gradient(180deg, rgba(49,168,255,.25), rgba(56,246,255,.10));
+      border:1px solid rgba(255,255,255,.14);
+      margin-bottom:.85rem;
+    }
+    .card h3{margin:.1rem 0 .45rem; font-size:1.06rem}
+    .list{margin:.25rem 0 0; padding-left:1.15rem; color:var(--muted); line-height:1.65; font-size:.95rem}
+
+    /* Quote */
+    .quote-wrap{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:1.2rem;
+      align-items:start;
+    }
+    form{
+      display:grid; gap:.85rem;
+    }
+    label{font-weight:700; font-size:.9rem; color:rgba(255,255,255,.86)}
+    input, select, textarea{
+      width:100%;
+      padding:.85rem .9rem;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.18);
+      color:var(--text);
+      outline:none;
+      font: inherit;
+    }
+    textarea{min-height:120px; resize:vertical}
+    input:focus, select:focus, textarea:focus{border-color: rgba(56,246,255,.35); box-shadow: 0 0 0 4px rgba(56,246,255,.10)}
+    .two{display:grid; grid-template-columns:1fr 1fr; gap:.85rem}
+    .note{color:var(--muted2); font-size:.92rem; line-height:1.55; margin:.2rem 0 0}
+
+    /* FAQ */
+    .faq{display:grid; gap:.7rem}
+    details{
+      border-radius:16px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      padding:.85rem .95rem;
+    }
+    summary{
+      cursor:pointer;
+      list-style:none;
+      font-weight:800;
+    }
+    summary::-webkit-details-marker{display:none}
+    details p{color:var(--muted); margin:.6rem 0 0; line-height:1.6}
+
+    /* Testimonials */
+    .quote{
+      font-size:1.02rem;
+      color:rgba(255,255,255,.88);
+      line-height:1.65;
+      margin:0;
+    }
+    .who{margin-top:.8rem; color:var(--muted2); font-weight:700}
+
+    /* Contact */
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:1rem;
+    }
+    .contact-item b{display:block; margin-bottom:.2rem}
+    .contact-item span{color:var(--muted); line-height:1.55}
+    .map{
+      border-radius: var(--radius);
+      background: rgba(0,0,0,.20);
+      border:1px solid rgba(255,255,255,.10);
+      min-height:300px;
+      overflow:hidden;
+    }
+    .map iframe{width:100%; height:100%; border:0}
+
+    /* Footer */
+    footer{
+      padding:2.2rem 0 2.6rem;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted2);
+      font-size:.92rem;
+    }
+    .footer-row{display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap}
+    .footer-links{display:flex; gap:1rem; flex-wrap:wrap}
+    .footer-links a{color:var(--muted2)}
+    .footer-links a:hover{color:var(--text)}
+
+    /* Mobile */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      .hero-card{min-height:auto}
+      .grid3{grid-template-columns:1fr}
+      .quote-wrap{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .links{display:none}
+      .menu-btn{display:inline-flex}
+      .nav{padding:.75rem 0}
+    }
+
+    /* Mobile menu */
+    .mobile{
+      display:none;
+      padding:0 0 1rem;
+    }
+    .mobile a{
+      display:block;
+      padding:.85rem .25rem;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+      font-weight:750;
+    }
+    .mobile a:hover{color:var(--text)}
+    .mobile .row{display:flex; gap:.65rem; padding-top:1rem; flex-wrap:wrap}
+    .show{display:block}
+  </style>
+
+  <!-- LocalBusiness schema (edit as needed) -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"LocalBusiness",
+    "name":"iRepairWireless",
+    "telephone":"+1-414-763-2556",
+    "email":"iRepairWireless96@gmail.com",
+    "address":{
+      "@type":"PostalAddress",
+      "streetAddress":"3920 South 27th Street (Inside of Monterey Market)",
+      "addressLocality":"Milwaukee",
+      "addressRegion":"WI",
+      "postalCode":"53221",
+      "addressCountry":"US"
+    },
+    "openingHours":["Mo-Sa 11:00-18:00","Su 12:00-17:00"],
+    "areaServed":"Milwaukee, WI"
+  }
+  </script>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <nav class="nav" aria-label="Primary">
+        <a class="brand" href="#top">
+          <div class="logo" aria-hidden="true">
+            <!-- Replace with your logo file -->
+            <img src="logo.png" alt="" onerror="this.style.display='none'">
+          </div>
+          <div>
+            <strong>iRepairWireless</strong>
+            <span>Milwaukee Phone & Electronics Repair</span>
+          </div>
+        </a>
+
+        <div class="links" role="navigation" aria-label="Site">
+          <a href="#services">Services</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#quote">Get a Quote</a>
+          <a href="#faq">FAQs</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-cta">
+          <a class="btn small" href="tel:+14147632556" aria-label="Call iRepairWireless">
+            📞 Call
+          </a>
+          <a class="btn primary small" href="#quote">
+            ⚡ Get a Quote
+          </a>
+          <button class="btn small menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">
+            ☰ Menu
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile" id="mobileMenu" aria-label="Mobile menu">
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#quote">Get a Quote</a>
+        <a href="#faq">FAQs</a>
+        <a href="#contact">Contact</a>
+        <div class="row">
+          <a class="btn small" href="tel:+14147632556">📞 Call 414-763-2556</a>
+          <a class="btn small" href="mailto:iRepairWireless96@gmail.com">✉️ Email</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="pill">⚙️ Same-day repairs • Honest pricing • Quality parts</div>
+            <h1>Quality Phone & Electronics Repair in <span style="background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;">Milwaukee</span></h1>
+            <p class="lead">
+              We repair <b>iPhone & Android</b>, tablets, computers, and consoles. Screens, batteries, charging ports, water damage,
+              overheating, and more—fast turnaround with friendly service.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn primary" href="#quote">⚡ Get a Quote</a>
+              <a class="btn" href="tel:+14147632556">📞 Call 414-763-2556</a>
+              <a class="btn" href="#contact">📍 Get Directions</a>
+            </div>
+
+            <div class="kpis" aria-label="Highlights">
+              <div class="kpi"><b>20–60 min</b><span>Common screen jobs*</span></div>
+              <div class="kpi"><b>Starting at</b><span>$89.99 screen*</span></div>
+              <div class="kpi"><b>Starting at</b><span>$69.99 port*</span></div>
+              <div class="kpi"><b>Mon–Sat</b><span>11am–6pm</span></div>
+            </div>
+            <p class="note">*Timing and pricing depends on device model and parts availability.</p>
+          </div>
+
+          <aside class="hero-card" aria-label="Quick services">
+            <div class="glow" aria-hidden="true"></div>
+            <div class="mini-grid">
+              <div class="mini">
+                <div class="row">
+                  <h3>Phone Repair</h3>
+                  <span class="tag">Most Popular</span>
+                </div>
+                <p>Screens, batteries, charging ports, cameras, speakers, buttons, and diagnostics.</p>
+              </div>
+              <div class="mini">
+                <div class="row">
+                  <h3>Console Repair</h3>
+                  <span class="tag">Fast Turnaround</span>
+                </div>
+                <p>PS5/Xbox/Nintendo Switch — HDMI ports, overheating, no power, and more.</p>
+              </div>
+              <div class="mini">
+                <div class="row">
+                  <h3>Computer Repair</h3>
+                  <span class="tag">Reliable</span>
+                </div>
+                <p>Laptops & desktops — screen replacement, battery issues, tune-ups, and diagnostics.</p>
+              </div>
+              <div class="mini">
+                <div class="row">
+                  <h3>Special Services</h3>
+                  <span class="tag">Advanced</span>
+                </div>
+                <p>Password recovery, water damage, housing replacement, and custom mods (select devices).</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Services</h2>
+            <p>Everything you need—from quick fixes to advanced repairs—handled in one shop.</p>
+          </div>
+          <a class="btn small" href="#quote">Get a Quote →</a>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <div class="icon" aria-hidden="true">📱</div>
+            <h3>Phone Repair</h3>
+            <ul class="list">
+              <li>iPhone & Android repair</li>
+              <li>LCD & glass replacement</li>
+              <li>Battery replacement</li>
+              <li>Charging port repair</li>
+              <li>Buttons & small parts</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="icon" aria-hidden="true">💻</div>
+            <h3>Computer Repair</h3>
+            <ul class="list">
+              <li>PC & laptop repair</li>
+              <li>Screen replacement</li>
+              <li>Diagnostics & tune-ups</li>
+              <li>Battery replacement</li>
+              <li>Software issues & cleanup</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="icon" aria-hidden="true">🎮</div>
+            <h3>Console Repair</h3>
+            <ul class="list">
+              <li>PS5 & Xbox repair</li>
+              <li>Nintendo Switch repair</li>
+              <li>Fix overheating</li>
+              <li>HDMI port repair</li>
+              <li>No power / no display</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="height:1rem"></div>
+
+        <div class="grid3">
+          <div class="card">
+            <div class="icon" aria-hidden="true">💧</div>
+            <h3>Water Damage</h3>
+            <p class="note">We have the tools to diagnose and repair water-damaged devices.</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">🔓</div>
+            <h3>Password Recovery</h3>
+            <p class="note">Help with software issues and account/device recovery (where possible).</p>
+          </div>
+          <div class="card">
+            <div class="icon" aria-hidden="true">✨</div>
+            <h3>Accessories</h3>
+            <p class="note">Cases, screen protectors, chargers, and more—many options in stock.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Transparent starting prices</h2>
+            <p>Final price depends on model/part. Get an exact quote in minutes.</p>
+          </div>
+          <a class="btn small" href="#quote">Check my device →</a>
+        </div>
+
+        <div class="grid3">
+          <div class="card">
+            <h3>Screen Replacement</h3>
+            <p class="quote"><span style="background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;">Starting at $89.99</span></p>
+            <p class="note">Most common phones. Ask about same-day options.</p>
+          </div>
+          <div class="card">
+            <h3>Charging Port Repair</h3>
+            <p class="quote"><span style="background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;">Starting at $69.99</span></p>
+            <p class="note">Fix loose connection, no charge, or intermittent charge issues.</p>
+          </div>
+          <div class="card">
+            <h3>Diagnostics</h3>
+            <p class="quote"><span style="background:var(--accent);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;">Fast evaluation</span></p>
+            <p class="note">We’ll identify the problem and give clear options before work begins.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section id="quote">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Get a quote</h2>
+            <p>Tell us your device + issue. We’ll reply quickly with price and turnaround.</p>
+          </div>
+        </div>
+
+        <div class="quote-wrap">
+          <div class="card">
+            <!--
+              Option A (simple): Use mailto to send the form.
+              Option B (recommended): Connect this form to your backend or a form service (Netlify Forms, Formspree, etc).
+            -->
+            <form id="quoteForm">
+              <div class="two">
+                <div>
+                  <label for="name">Name</label>
+                  <input id="name" name="name" autocomplete="name" placeholder="Your name" required />
+                </div>
+                <div>
+                  <label for="phone">Phone</label>
+                  <input id="phone" name="phone" autocomplete="tel" placeholder="(414) 555-1234" required />
+                </div>
+              </div>
+
+              <div class="two">
+                <div>
+                  <label for="deviceType">Device Type</label>
+                  <select id="deviceType" name="deviceType" required>
+                    <option value="">Select</option>
+                    <option>Android Phone</option>
+                    <option>iPhone</option>
+                    <option>Other Phone</option>
+                    <option>Android Tablet</option>
+                    <option>iPad</option>
+                    <option>Other Tablet</option>
+                    <option>Xbox Series X</option>
+                    <option>Xbox 360</option>
+                    <option>PlayStation 5</option>
+                    <option>PlayStation 4</option>
+                    <option>PlayStation 3</option>
+                    <option>Nintendo Switch</option>
+                    <option>Laptop</option>
+                    <option>Desktop PC</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="issue">Device Issue</label>
+                  <select id="issue" name="issue" required>
+                    <option value="">Select</option>
+                    <option>Broken Screen/Glass</option>
+                    <option>Battery Issue</option>
+                    <option>Charging Issue</option>
+                    <option>Device Overheating</option>
+                    <option>Not Powering On</option>
+                    <option>Water Damage</option>
+                    <option>Software Issue</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="details">Details (model, what happened, any symptoms)</label>
+                <textarea id="details" name="details" placeholder="Example: iPhone 13 Pro Max, screen black but phone vibrates, dropped on corner."></textarea>
+              </div>
+
+              <button class="btn primary" type="submit">Submit Quote Request</button>
+              <p class="note" id="formNote">This demo submits via email on your device. For a real website, connect to Netlify Forms or Formspree.</p>
+            </form>
+          </div>
+
+          <div class="card">
+            <h3 style="margin-top:0">What to expect</h3>
+            <ul class="list">
+              <li><b>Fast response:</b> we’ll confirm pricing + turnaround.</li>
+              <li><b>No surprises:</b> you approve before we repair.</li>
+              <li><b>Quality parts:</b> options available depending on device/model.</li>
+              <li><b>Walk-ins welcome:</b> call ahead for best availability.</li>
+            </ul>
+            <div style="height:.8rem"></div>
+            <a class="btn" href="tel:+14147632556">📞 Call 414-763-2556</a>
+            <div style="height:.7rem"></div>
+            <a class="btn" href="mailto:iRepairWireless96@gmail.com">✉️ iRepairWireless96@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>FAQs</h2>
+            <p>Quick answers to common questions.</p>
+          </div>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Do you fix water damaged phones?</summary>
+            <p>Yes. We have the tools necessary to diagnose and repair water damage, depending on the device and severity.</p>
+          </details>
+          <details>
+            <summary>Do you buy phones?</summary>
+            <p>Yes, depending on the model and condition. We may also buy damaged phones, locked or unlocked devices.</p>
+          </details>
+          <details>
+            <summary>Do you only repair phones?</summary>
+            <p>No—phones, tablets, laptops, desktops, and consoles including Xbox, PlayStation, and Nintendo devices.</p>
+          </details>
+          <details>
+            <summary>Do you fix software issues?</summary>
+            <p>Yes. We can help with many software issues on phones, consoles, laptops, and PCs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIAL -->
+    <section aria-label="Testimonials">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Recently reviewed</h2>
+            <p>Real customer experiences—fast repairs and friendly service.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="quote">
+            “I had an appointment at a different phone repair business to replace a broken screen… absolute joke.
+            I found iRepairWireless through Google… Angel greeted me with a huge smile. He had my screen replaced,
+            new case, and screen protector on in 20 minutes. Please consider using this business, you won’t be disappointed.”
+          </p>
+          <div class="who">— Ryan Rewolinski</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Visit the shop</h2>
+            <p>3920 South 27th Street, Milwaukee, WI 53221 (Inside of Monterey Market)</p>
+          </div>
+          <a class="btn small" target="_blank" rel="noopener"
+             href="https://www.google.com/maps/search/?api=1&query=3920+South+27th+Street+Milwaukee+WI+53221">
+            🧭 Directions
+          </a>
+        </div>
+
+        <div class="contact-grid">
+          <div class="card">
+            <div class="contact-item">
+              <b>Phone</b>
+              <span><a href="tel:+14147632556">414-763-2556</a></span>
+            </div>
+            <div style="height:.8rem"></div>
+            <div class="contact-item">
+              <b>Email</b>
+              <span><a href="mailto:iRepairWireless96@gmail.com">iRepairWireless96@gmail.com</a></span>
+            </div>
+            <div style="height:.8rem"></div>
+            <div class="contact-item">
+              <b>Hours</b>
+              <span>Mon–Sat: 11am–6pm<br>Sunday: 12pm–5pm</span>
+            </div>
+            <div style="height:.9rem"></div>
+            <div class="hero-actions">
+              <a class="btn primary" href="tel:+14147632556">📞 Call Now</a>
+              <a class="btn" target="_blank" rel="noopener" href="https://www.tiktok.com/@irepairwireless">
+                ▶️ TikTok
+              </a>
+            </div>
+            <p class="note">Want Instagram/Facebook buttons too? Add your links in the footer.</p>
+          </div>
+
+          <div class="map" aria-label="Map">
+            <!-- Replace with your Google Maps embed if you have one -->
+            <iframe
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=3920%20South%2027th%20Street%20Milwaukee%20WI%2053221&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-row">
+          <div>© <span id="year"></span> iRepairWireless. All rights reserved.</div>
+          <div class="footer-links">
+            <a href="#services">Services</a>
+            <a href="#quote">Quote</a>
+            <a href="#contact">Contact</a>
+            <a href="mailto:iRepairWireless96@gmail.com">Email</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (menuBtn) {
+      menuBtn.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("show");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+      mobileMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+        mobileMenu.classList.remove("show");
+        menuBtn.setAttribute("aria-expanded", "false");
+      }));
+    }
+
+    // Quote form (simple mailto submit)
+    document.getElementById("quoteForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const data = new FormData(e.target);
+      const name = data.get("name");
+      const phone = data.get("phone");
+      const deviceType = data.get("deviceType");
+      const issue = data.get("issue");
+      const details = data.get("details");
+
+      const subject = encodeURIComponent(`Quote Request - ${deviceType || "Device"} (${issue || "Issue"})`);
+      const body = encodeURIComponent(
+        `Name: ${name}\nPhone: ${phone}\nDevice Type: ${deviceType}\nIssue: ${issue}\n\nDetails:\n${details || "(none)"}\n\n— Sent from iRepairWireless website`
+      );
+
+      // Change email here if needed
+      window.location.href = `mailto:iRepairWireless96@gmail.com?subject=${subject}&body=${body}`;
+      document.getElementById("formNote").textContent =
+        "Your email app should open now. If it didn’t, call us at 414-763-2556 and we’ll get you a quote.";
+    });
+  </script>
+</body>
+</html>
